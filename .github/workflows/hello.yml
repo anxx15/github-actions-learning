@@ -6,9 +6,18 @@ on:
       - main
 
 jobs:
-  first-job:
+  automation:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Say Hello
-        run: echo "Hello, GitHub Actions!"
+      - name: Step 1 - Checkout
+        run: echo "Checking out source code"
+
+      - name: Step 2 - Install
+        run: echo "Installing dependencies"
+
+      - name: Step 3 - Execute Tests
+        run: echo "Executing automation tests"
+
+      - name: Step 4 - Generate Report
+        run: echo "Generating test report"
