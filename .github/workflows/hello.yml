@@ -36,3 +36,11 @@ jobs:
       - run: npx playwright install --with-deps chromium
 
       - run: npx playwright test
+      
+  test-summary:
+    # needs: [api-tests, ui-tests]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate summary
+        run: echo "Generating test summary"
