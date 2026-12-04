@@ -1,28 +1,37 @@
-
-name: QE Pipeline
+name: Playwright Automation
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
+  pull_request:
+    branches: [main]
 
 jobs:
-  build:
+  playwright-tests:
     runs-on: ubuntu-latest
-    steps:
-      - name: Build application
-        run: echo "Building application"
 
-  test:
-    needs: build
-    runs-on: ubuntu-latest
     steps:
-      - name: Execute tests
-        run: echo "Running automation tests"
+      - name: Checkout source code
+        uses: actions/checkout@v4
 
-  report:
-    needs: test
-    runs-on: ubuntu-latest
-    steps:
-      - name: Generate report
-        run: echo "Generating test report"
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Execute automation tests
+        run: npx playwright test
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
