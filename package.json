@@ -1,0 +1,10 @@
+{
+  "name": "github-actions-qe-lab",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0"
+  }
+}
