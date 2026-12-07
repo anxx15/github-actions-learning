@@ -20,10 +20,8 @@ jobs:
     strategy:
       matrix:
         browser: [chromium, firefox, webkit]
-        environment: ${{ inputs.environment }}
-        
-    # environment: ${{ inputs.environment }}
-    environment: ${{ matrix.environment }}
+              
+    environment: ${{ inputs.environment }}
 
     env:
       BASE_URL: ${{ vars.BASE_URL }}
