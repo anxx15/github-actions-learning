@@ -17,9 +17,6 @@ jobs:
   playwright-tests:
     runs-on: ubuntu-latest
 
-    outputs:
-      test_status: ${{ steps.test-result.outputs.status }}
-
     strategy:
       matrix:
         browser: [chromium, firefox, webkit]
@@ -65,11 +62,6 @@ jobs:
           path: playwright-report/
           retention-days: 7
         
-      - name: Set test status
-        id: test-result
-        if: always()
-        run: echo "status=${{ job.status }}" >> $GITHUB_OUTPUT
-      
   test-summary:
     needs: [playwright-tests]
     if: always()
@@ -81,4 +73,4 @@ jobs:
           echo "Browser matrix execution completed." >> $GITHUB_STEP_SUMMARY
 
       - name: Display test status
-        run: echo "Playwright status: ${{ needs.playwright-tests.outputs.test_status }}"
+        run: echo "Browser matrix execution completed. Check individual browser jobs for results."
