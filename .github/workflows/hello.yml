@@ -20,7 +20,7 @@ jobs:
     strategy:
       matrix:
         browser: [chromium, firefox, webkit]
-        environment: [DEV, QA]
+        environment: ${{ inputs.environment }}
         
     # environment: ${{ inputs.environment }}
     environment: ${{ matrix.environment }}
