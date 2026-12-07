@@ -14,6 +14,8 @@ on:
           - PROD
 
 jobs:
+  reusable-tests:
+    uses: ./.github/workflows/reusable-playwright.yml
   playwright-tests:
     runs-on: ubuntu-latest
 
