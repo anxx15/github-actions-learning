@@ -42,7 +42,18 @@ jobs:
 
       # - run: npx playwright test
       - run: npx playwright test --project=${{ matrix.browser }}
-
+        
+      - name: Extract test results
+        if: always()
+        run: |
+          node -e "
+          const r = require('./test-results/results.json');
+          console.log('Total:', r.stats.expected + r.stats.unexpected + r.stats.flaky);
+          console.log('Passed:', r.stats.expected);
+          console.log('Failed:', r.stats.unexpected);
+          console.log('Skipped:', r.stats.skipped);
+          "
+          
       - name: Upload Playwright report
         if: always()
         uses: actions/upload-artifact@v4
