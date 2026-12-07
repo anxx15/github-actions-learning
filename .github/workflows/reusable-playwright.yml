@@ -1,7 +1,9 @@
-name: Reusable Playwright Tests
-
 on:
   workflow_call:
+    inputs:
+      browser:
+        required: true
+        type: string
 
 jobs:
   test:
@@ -15,5 +17,5 @@ jobs:
           cache: npm
 
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npx playwright test
+      - run: npx playwright install --with-deps ${{ inputs.browser }}
+      - run: npx playwright test --project=${{ inputs.browser }}
