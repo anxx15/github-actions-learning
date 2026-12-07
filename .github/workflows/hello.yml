@@ -44,7 +44,7 @@ jobs:
       - run: npx playwright test --project=${{ matrix.browser }}
       
   test-summary:
-    # needs: [api-tests, ui-tests]
+    needs: [playwright-tests]
     if: always()
     runs-on: ubuntu-latest
     steps:
