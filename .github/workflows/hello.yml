@@ -14,10 +14,16 @@ on:
           - PROD
 
 jobs:
-  automation:
+  playwright-tests:
     runs-on: ubuntu-latest
 
-    environment: ${{ inputs.environment }}
+    strategy:
+      matrix:
+        browser: [chromium, firefox, webkit]
+        environment: [DEV, QA]
+        
+    # environment: ${{ inputs.environment }}
+    environment: ${{ matrix.environment }}
 
     env:
       BASE_URL: ${{ vars.BASE_URL }}
@@ -33,9 +39,11 @@ jobs:
 
       - run: npm ci
 
-      - run: npx playwright install --with-deps chromium
+      # - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
 
-      - run: npx playwright test
+      # - run: npx playwright test
+      - run: npx playwright test --project=${{ matrix.browser }}
       
   test-summary:
     # needs: [api-tests, ui-tests]
