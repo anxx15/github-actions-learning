@@ -42,6 +42,14 @@ jobs:
 
       # - run: npx playwright test
       - run: npx playwright test --project=${{ matrix.browser }}
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-${{ matrix.browser }}
+          path: playwright-report/
+          retention-days: 7
       
   test-summary:
     needs: [playwright-tests]
