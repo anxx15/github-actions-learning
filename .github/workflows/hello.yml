@@ -16,6 +16,8 @@ on:
 jobs:
   reusable-tests:
     uses: ./.github/workflows/reusable-playwright.yml
+    with:
+      browser: chromium
   playwright-tests:
     runs-on: ubuntu-latest
 
