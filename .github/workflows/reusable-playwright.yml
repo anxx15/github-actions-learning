@@ -4,6 +4,11 @@ on:
       browser:
         required: true
         type: string
+    secrets:
+      TEST_USERNAME:
+        required: true
+      TEST_PASSWORD:
+        required: true
 
 jobs:
   test:
