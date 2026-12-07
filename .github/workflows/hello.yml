@@ -57,4 +57,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Generate summary
-        run: echo "Generating test summary"
+        run: |
+          echo "## Playwright Execution Summary" >> $GITHUB_STEP_SUMMARY
+          echo "Browser matrix execution completed." >> $GITHUB_STEP_SUMMARY
