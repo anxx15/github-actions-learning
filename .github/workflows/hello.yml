@@ -18,6 +18,9 @@ jobs:
     uses: ./.github/workflows/reusable-playwright.yml
     with:
       browser: chromium
+    secrets:
+      TEST_USERNAME: ${{secrets.TEST_USERNAME}}
+      TEST_PASSWORD: ${{secrets.TEST_PASSWORD}}
   playwright-tests:
     runs-on: ubuntu-latest
 
