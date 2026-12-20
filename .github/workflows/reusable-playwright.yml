@@ -1,0 +1,30 @@
+on:
+  workflow_call:
+    inputs:
+      browser:
+        required: true
+        type: string
+    secrets:
+      TEST_USERNAME:
+        required: true
+      TEST_PASSWORD:
+        required: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    env:
+      USERNAME: ${{ secrets.TEST_USERNAME }}
+      PASSWORD: ${{ secrets.TEST_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ inputs.browser }}
+      - run: npx playwright test --project=${{ inputs.browser }}
