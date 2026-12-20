@@ -1,0 +1,76 @@
+name: QE Automation
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Select environment
+        type: choice
+        required: true
+        options:
+          - DEV
+          - QA
+          - UAT
+          - PROD
+
+jobs:
+  playwright-tests:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        browser: [chromium, firefox, webkit]
+              
+    environment: ${{ inputs.environment }}
+
+    env:
+      BASE_URL: ${{ vars.BASE_URL }}
+      USERNAME: ${{ secrets.TEST_USERNAME }}
+      PASSWORD: ${{ secrets.TEST_PASSWORD }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - run: npm ci
+
+      # - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+
+      # - run: npx playwright test
+      - run: npx playwright test --project=${{ matrix.browser }}
+        
+      - name: Extract test results
+        if: always()
+        run: |
+          node -e "
+          const r = require('./test-results/results.json');
+          console.log('Total:', r.stats.expected + r.stats.unexpected + r.stats.flaky);
+          console.log('Passed:', r.stats.expected);
+          console.log('Failed:', r.stats.unexpected);
+          console.log('Skipped:', r.stats.skipped);
+          "
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-${{ matrix.browser }}
+          path: playwright-report/
+          retention-days: 7
+        
+  test-summary:
+    needs: [playwright-tests]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate summary
+        run: |
+          echo "## Playwright Execution Summary" >> $GITHUB_STEP_SUMMARY
+          echo "Browser matrix execution completed." >> $GITHUB_STEP_SUMMARY
+
+      - name: Display test status
+        run: echo "Browser matrix execution completed. Check individual browser jobs for results."
